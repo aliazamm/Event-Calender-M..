@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANIKGANJ DISTRICT EVENT CALENDAR</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#edf1f7;
+ color:#202c3b;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.header{
+ background:#17365d;
+ color:white;
+ padding:17px 22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.header h2{margin:0;font-size:21px}
+.header small{color:#dce6f2}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{
+ width:230px;background:#102945;color:white;
+ padding:15px 10px;flex-shrink:0;
+}
+.sidebar button{
+ display:block;width:100%;text-align:left;
+ padding:12px;border:0;background:transparent;
+ color:white;border-radius:5px;margin-bottom:5px;
+}
+.sidebar button:hover,.sidebar button.active{
+ background:#28649c;
+}
+.main{flex:1;padding:20px;min-width:0}
+.card{
+ background:white;border-radius:9px;
+ padding:17px;margin-bottom:17px;
+ box-shadow:0 2px 8px #0000000b;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:13px;margin-bottom:18px;
+}
+.stat{border-left:5px solid #9bbfd8;text-align:center;cursor:pointer;transition:.2s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 5px 15px #00000018}
+.stat h3,.stat strong{text-align:center;display:block}
+.stat:nth-child(1){border-left-color:#8db7d2;background:#f1f7fb}.stat:nth-child(2){border-left-color:#b79a78;background:#faf6f0}
+.stat:nth-child(3){border-left-color:#8eaf9c;background:#f2f8f4}.stat:nth-child(4){border-left-color:#b6a2c8;background:#f7f3fa}
+.stat:nth-child(5){border-left-color:#c4aa76;background:#fbf8ef}.stat:nth-child(6){border-left-color:#91a9b8;background:#f2f6f8}
+h3.section{background:linear-gradient(90deg,#e8f4fb,#f3e9dc);padding:10px 12px;border-radius:6px;color:#304b60}
+.stat h3{font-size:14px;color:#59677a}
+.stat strong{font-size:27px;color:#17365d}
+h3.section{color:#17365d;margin-top:0}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.field label{
+ display:block;font-weight:bold;margin-bottom:6px;
+ font-size:14px;
+}
+input,select,textarea{
+ width:100%;padding:10px;
+ border:1px solid #ccd5df;border-radius:5px;
+ background:white;
+}
+textarea{min-height:85px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+ padding:9px 15px;border:0;border-radius:5px;
+ color:white;background:#1764a5;
+}
+.btn.green{background:#16834c}
+.btn.red{background:#bd3434}
+.btn.orange{background:#bd7518}
+.btn.gray{background:#596779}
+.btn.light{background:#e8eef5;color:#17365d}
+.table-wrap{overflow-x:auto}
+table{
+ width:100%;border-collapse:collapse;
+ background:white;min-width:650px;
+}
+th,td{
+ padding:10px 9px;border:1px solid #dce2e9;
+ text-align:left;font-size:13px;vertical-align:top;
+}
+th{background:#17365d;color:white}
+tr:nth-child(even){background:#f5f8fb}
+.badge{
+ padding:4px 7px;border-radius:12px;
+ background:#e6eef8;color:#174f7e;
+ font-size:12px;white-space:nowrap;
+}
+.hidden{display:none!important}
+.filters{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin-bottom:13px;
+}
+.menu-title{font-size:12px;color:#9db4cd;padding:12px 10px 5px}
+.message{padding:10px;border-radius:5px;margin:10px 0}
+.success{background:#e0f4e8;color:#14643a}
+.error{background:#ffe8e8;color:#9a2020}
+.login{
+ max-width:400px;margin:9vh auto;
+ padding:28px;background:white;border-radius:12px;
+ box-shadow:0 5px 25px #0002;
+}
+.login h2{text-align:center;color:#17365d}
+.login .field{margin:15px 0}
+.login button{width:100%}
+.top-date{font-weight:bold;color:#17365d}
+.small-btn{padding:5px 8px;font-size:12px}
+.report-head{text-align:center;margin:15px 0 25px}
+.report-head h2{margin:5px}
+.report-section{margin-top:23px}
+.report-section h3{
+ border-bottom:2px solid #17365d;padding-bottom:7px;
+ color:#17365d;
+}
+#reportArea{background:white;padding:20px}
+#reportArea table{min-width:0}
+#reportArea th,#reportArea td{font-size:12px}
+.official-report{font-size:15px;line-height:1.8;color:#111;max-width:900px;margin:0 auto}
+.official-report h2{text-align:center;text-decoration:underline;margin:12px 0}
+.official-report p{margin:12px 0}
+@media print{.official-report{font-size:14px}.official-report p{line-height:1.8}}
+.daily-report table{width:100%;min-width:0;border-collapse:collapse}
+.daily-report th,.daily-report td{font-size:12px}
+.daily-report .report-section{page-break-inside:avoid}
+.daily-report .report-section h3{font-size:15px}
+
+@media(max-width:900px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .sidebar{width:185px}
+ .filters{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+ .main{padding:10px}
+ .grid,.filters{grid-template-columns:1fr}
+ .header h2{font-size:16px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+ body{background:white}
+ .header,.sidebar,.no-print,.filters,.actions,
+ #loginPage{display:none!important}
+ .layout,.main{display:block;padding:0;margin:0}
+ .card{box-shadow:none;padding:0}
+ #reportArea{padding:0}
+ #reportArea table{width:100%;page-break-inside:auto}
+ #reportArea tr{page-break-inside:avoid}
+ #reportArea th{background:#ddd!important;color:black!important}
+ .report-section{page-break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login">
+ <h2>EVENT CALENDAR</h2>
+ <p style="text-align:center">MANIKGANJ DISTRICT</p>
+ <div class="field">
+  <label>Username</label>
+  <input id="username" autocomplete="username">
+ </div>
+ <div class="field">
+  <label>Password</label>
+  <input id="password" type="password"
+   autocomplete="current-password">
+ </div>
+ <button class="btn" onclick="login()">LOGIN</button>
+ <div id="loginMessage"></div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="appPage" class="hidden">
+
+ <div class="header">
+  <div>
+   <h2>MANIKGANJ DISTRICT EVENT CALENDAR</h2>
+   <small>EVENT INFORMATION & MANAGEMENT SYSTEM</small>
+  </div>
+  <div>
+   <span id="userLabel"></span>
+   <span id="todayLabel"></span>
+  </div>
+ </div>
+
+ <div class="layout">
+
+  <aside class="sidebar no-print">
+   <div class="menu-title">MAIN MENU</div>
+   <button onclick="showPage('dashboard',this)">▦ Dashboard</button>
+   <button onclick="showPage('today',this)">▣ Today's Events</button>
+   <button onclick="showPage('tomorrow',this)">▣ Tomorrow Events</button>
+   <button onclick="showPage('calendar',this)">▦ Event Calendar</button>
+   <button onclick="showPage('form',this);newEvent()">＋ Add New Information</button>
+   <button onclick="showPage('records',this)">☷ All Information / Search</button>
+   <button onclick="showPage('additionalEntry',this);resetAdditionalForm()">▣ All Information Entry</button>
+   <button onclick="showPage('informants',this)">♙ এন্ট্রিকৃত তথ্যদাতার নাম</button>
+   <button onclick="showPage('informationTypes',this)">▤ এন্ট্রি তথ্যের ধরণ</button>
+   <button onclick="showPage('additionalSearch',this)">⌕ All Report Search</button>
+   <button onclick="showPage('report',this)">▤ Print Report</button>
+   <div class="menu-title">ACCOUNT</div>
+   <button onclick="showPage('password',this)">⚿ Change Password</button>
+   <button onclick="logout()">⇥ Logout</button>
+  </aside>
+
+  <main class="main">
+
+   <!-- DASHBOARD -->
+   <section id="dashboard" class="page">
+
+    <h3 class="section">Dashboard</h3>
+
+    <div class="card">
+     <h3 class="section">অগ্রীম তথ্যের পরিসংখ্যান ও তারিখভিত্তিক তালিকা</h3>
+     <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card stat"><h3>মোট অগ্রীম তথ্য</h3><strong id="advanceTotal">0</strong></div>
+      <div class="card stat"><h3>আগামী ২৪ ঘণ্টার অগ্রীম তথ্য</h3><strong id="advanceNear">0</strong></div>
+     </div>
+     <div id="advanceDashboardTable" class="table-wrap"></div>
+    </div>
+
+    <div class="card">
+     <h3 class="section">ইভেন্টের ধরণ সার্চ</h3>
+     <div class="filters">
+      <div class="field"><label>ইভেন্টের ধরণ</label><select id="dashboardEventType"><option value="ALL">সকল ধরণ</option></select></div>
+      <div class="field"><label>তথ্যের অবস্থা</label><select id="dashboardInformationStatus"><option value="ALL">সকল অবস্থা</option></select></div>
+     </div>
+     <div class="actions">
+      <button class="btn" onclick="loadDashboard()">Search / সার্চ</button>
+      <button class="btn gray" onclick="resetDashboardEventType()">Reset / সকল ধরণ</button>
+     </div>
+    </div>
+
+    <div class="cards">
+     <div class="card stat" onclick="selectDashboardBucket('tomorrow')"><h3>আগামীকালের ইভেন্ট</h3><strong id="tomorrowCount">0</strong></div>
+     <div class="card stat" onclick="selectDashboardBucket('ongoing')"><h3>চলমান ইভেন্ট</h3><strong id="ongoingCount">0</strong></div>
+     <div class="card stat" onclick="selectDashboardBucket('currentMonth')"><h3>বর্তমান মাসের ইভেন্ট</h3><strong id="currentMonthCount">0</strong></div>
+     <div class="card stat" onclick="selectDashboardBucket('nextMonth')"><h3>আগামী মাসের ইভেন্ট</h3><strong id="nextMonthCount">0</strong></div>
+     <div class="card stat" onclick="selectDashboardBucket('nextYear')"><h3>আগামী বছরের ইভেন্ট</h3><strong id="nextYearCount">0</strong></div>
+     <div class="card stat" onclick="selectDashboardBucket('all')"><h3>সকল ইভেন্ট</h3><strong id="totalCount">0</strong></div>
+    </div>
+
+    <div class="card">
+     <h3 class="section">ড্যাশবোর্ড ফিল্টার</h3>
+     <div class="filters">
+      <div class="field"><label>ইভেন্টের ধরন</label><select id="period" onchange="loadDashboard()">
+<option value="tomorrow">আগামীকালের ইভেন্ট</option><option value="ongoing">চলমান ইভেন্ট</option>
+<option value="currentMonth">বর্তমান মাসের ইভেন্ট</option><option value="nextMonth">আগামী মাসের ইভেন্ট</option>
+<option value="nextYear">আগামী বছরের ইভেন্ট</option><option value="all" selected>সকল ইভেন্ট</option></select></div>
+      <div class="field">
+       <label>ইভেন্টের হেড</label>
+       <select id="filterCategory"></select>
+      </div>
+      <div class="field">
+       <label>উপজেলা</label>
+       <select id="filterUpazila">
+        <option value="ALL">সকল উপজেলা</option>
+        <option>মানিকগঞ্জ সদর</option>
+        <option>সাটুরিয়া</option>
+        <option>সিংগাইর</option>
+        <option>হরিরামপুর</option>
+        <option>শিবালয়</option>
+        <option>ঘিওর</option>
+        <option>দৌলতপুর</option>
+       </select>
+      </div>
+      <div class="field">
+       <label>বিষয় লিখে সার্চ</label>
+       <input id="filterSearch" placeholder="যেকোনো শব্দ লিখুন">
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn" onclick="loadDashboard()">ফিল্টার করুন</button>
+      <button class="btn gray" onclick="resetFilters()">Reset / All</button>
+      <button class="btn green" onclick="openReportFromDashboard()">প্রতিবেদন দেখুন</button>
+     </div>
+    </div>
+
+    <div class="card">
+     <h3 class="section">হেড ভিত্তিক ইভেন্ট সংখ্যা</h3>
+     <div id="categoryStats" class="table-wrap"></div>
+    </div>
+
+    <div class="card">
+     <h3 class="section">ফিল্টার অনুযায়ী ইভেন্ট তালিকা</h3>
+     <div id="dashboardTable" class="table-wrap"></div>
+    </div>
+   </section>
+
+   <!-- TODAY'S EVENTS: REPORT FORMAT -->
+   <section id="today" class="page hidden">
+    <div class="card daily-report" id="todayReportArea">
+     <div class="actions no-print" style="justify-content:flex-end;margin-bottom:12px">
+      <button class="btn green" onclick="window.print()">Print Today's Events</button>
+      <button class="btn" onclick="downloadDailyEvents('today')">Download PDF</button>
+     </div>
+     <div class="report-head">
+      <h2>প্রাত্যহিক ইভেন্ট ক্যালেন্ডার</h2>
+      <div id="todayHeading" class="top-date"></div>
+      <p>ডিএসবি, মানিকগঞ্জ</p>
+     </div>
+     <div id="todayReportContent">তথ্য লোড হচ্ছে...</div>
+    </div>
+   </section>
+
+   <!-- TOMORROW'S EVENTS: SAME REPORT FORMAT -->
+   <section id="tomorrow" class="page hidden">
+    <div class="card daily-report" id="tomorrowReportArea">
+     <div class="actions no-print" style="justify-content:flex-end;margin-bottom:12px">
+      <button class="btn green" onclick="window.print()">Print Tomorrow's Events</button>
+      <button class="btn" onclick="downloadDailyEvents('tomorrow')">Download PDF</button>
+     </div>
+     <div class="report-head">
+      <h2>প্রাত্যহিক ইভেন্ট ক্যালেন্ডার</h2>
+      <div id="tomorrowHeading" class="top-date"></div>
+      <p>ডিএসবি, মানিকগঞ্জ</p>
+     </div>
+     <div id="tomorrowReportContent">তথ্য লোড হচ্ছে...</div>
+    </div>
+   </section>
+
+   <!-- CALENDAR -->
+   <section id="calendar" class="page hidden">
+    <div class="card">
+     <h3 class="section">মাসিক Event Calendar</h3>
+     <div class="actions">
+      <input type="month" id="calendarMonth" style="max-width:220px">
+      <button class="btn" onclick="loadCalendar()">দেখুন</button>
+     </div>
+     <div id="calendarTable" class="table-wrap"></div>
+    </div>
+   </section>
+
+   <!-- ENTRY FORM -->
+   <!-- ADD NEW INFORMATION -->
+   <section id="form" class="page hidden">
+    <div class="card">
+     <h3 class="section" id="formHeading">নতুন তথ্য সংযোজন</h3>
+     <input type="hidden" id="eventId">
+     <div class="grid">
+      <div class="field">
+       <label>ইভেন্টের হেড *</label>
+       <select id="category" onchange="toggleOtherEventHead()"></select>
+       <input id="otherEventHead" class="hidden" style="margin-top:7px" placeholder="ইভেন্টের হেড লিখুন">
+      </div>
+      <div class="field">
+       <label>ভিভিআইপি/ভিআইপি/সফরকারীর নাম</label>
+       <input id="vipName" placeholder="নাম লিখুন">
+      </div>
+      <div class="field">
+       <label>আয়োজক সংগঠন/প্রতিষ্ঠানের নাম</label>
+       <input id="organizer" placeholder="আয়োজক সংগঠন/প্রতিষ্ঠানের নাম">
+      </div>
+     </div>
+
+     <h3 class="section" style="margin-top:18px">সফর/গমনাগমন সংক্রান্ত তথ্য</h3>
+     <div class="field" style="margin-top:12px">
+      <label>আগমনের তারিখ *</label>
+      <input type="date" id="eventDate">
+     </div>
+     <div class="field" style="margin-top:12px">
+      <label>সফর/গমনাগমনের সময়সূচি</label>
+      <div id="travelScheduleRows"></div>
+      <button type="button" class="btn gray small-btn" onclick="addTravelScheduleRow()">＋ সময়সূচি যোগ করুন</button>
+      <small>প্রতিটি সারিতে যাত্রাস্থল, যাত্রার সময়, কর্মসূচী/অনুষ্ঠান/অবস্থান স্থল এবং উপস্থিতির সময় লিখুন। Enter চাপলে নতুন সারি যুক্ত হবে।</small>
+     </div>
+     <div class="grid" style="margin-top:12px">
+      <div class="field">
+       <label>গমনাগমনের মাধ্যম</label>
+       <select id="transport"><option value="">নির্বাচন করুন</option><option>সড়ক পথে</option><option>নৌপথে</option><option>বিমান পথে</option></select>
+      </div>
+      <div class="field">
+       <label>সফরের সময়কাল</label>
+       <input id="comments" placeholder="যেমন: ০১ দিন / ০৩ ঘণ্টা">
+      </div>
+     </div>
+     <div class="actions" style="margin-top:15px">
+      <button class="btn green" onclick="saveEvent()">Save / সংরক্ষণ</button>
+      <button class="btn orange" onclick="newEvent()">নতুন তথ্য</button>
+      <button class="btn gray" onclick="showPage('records')">তালিকায় ফিরে যান</button>
+     </div>
+     <div id="formMessage"></div>
+    </div>
+   </section>
+
+   <!-- ALL RECORDS -->
+   <section id="records" class="page hidden">
+    <div class="card">
+     <h3 class="section">সকল তথ্য / Search Information</h3>
+     <div class="filters">
+      <div class="field">
+       <label>বিষয় বা বিস্তারিত তথ্য</label>
+       <input id="recordSearch" list="recordSearchSuggestions" placeholder="নাম নির্বাচন করুন অথবা নামের অংশ লিখে সার্চ করুন">
+       <datalist id="recordSearchSuggestions"></datalist>
+      </div>
+      <div class="field">
+       <label>ইভেন্টের হেড</label>
+       <select id="recordCategory" onchange="toggleRecordOtherEventHead()"></select>
+       <input id="recordOtherEventHead" class="hidden" style="margin-top:7px" placeholder="ইভেন্টের হেড লিখুন">
+      </div>
+      <div class="field">
+       <label>শুরুর তারিখ</label>
+       <input type="date" id="recordFrom">
+      </div>
+      <div class="field">
+       <label>শেষ তারিখ</label>
+       <input type="date" id="recordTo">
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn" onclick="loadRecords()">Search</button>
+      <button class="btn gray" onclick="resetRecords()">সকল তথ্য</button>
+      <button class="btn green" onclick="showPage('form');newEvent()">নতুন তথ্য</button>
+     </div>
+     <div id="recordsTable" class="table-wrap" style="margin-top:15px"></div>
+    </div>
+   </section>
+
+   <!-- ALL INFORMATION ENTRY -->
+   <section id="additionalEntry" class="page hidden"><div class="card">
+    <h3 class="section" id="additionalFormHeading">All Information Entry / নতুন তথ্য সংযোজন</h3><input type="hidden" id="additionalId">
+    <div class="grid">
+     <div class="field"><label>হেডলাইন *</label><input id="additionalHead" type="text" placeholder="হেডলাইন লিখুন"></div>
+     <div class="field"><label>থানার নাম *</label><select id="additionalUpazila"><option value="">নির্বাচন করুন</option><option>মানিকগঞ্জ সদর</option><option>সাটুরিয়া</option><option>সিংগাইর</option><option>হরিরামপুর</option><option>শিবালয়</option><option>ঘিওর</option><option>দৌলতপুর</option></select></div>
+     <div class="field"><label>এন্ট্রির তারিখ *</label><input type="date" id="additionalDate"></div>
+     <div class="field"><label>তথ্য দাতার নাম</label><select id="informantSelect" onchange="selectInformant()"><option value="">তথ্যদাতা নির্বাচন করুন</option></select></div>
+     <div class="field"><label>পদবী</label><input id="informantDesignation" readonly></div>
+     <div class="field"><label>বিপি নম্বর</label><input id="bpNumber" readonly></div>
+     <div class="field"><label>কর্মরত ইউনিট</label><input id="informantUnit" readonly></div>
+     <div class="field"><label>তথ্যের ধরণ *</label><select id="informationType" onchange="fillInformationSubTypes()"></select></div>
+     <div class="field"><label>তথ্যের উপ-ধরণ</label><select id="informationSubType"><option value="">উপ-ধরণ নির্বাচন করুন</option></select></div>
+     <div class="field"><label>তথ্যের অবস্থা *</label><select id="informationStatus" onchange="toggleAdditionalAdvanceTimes()"></select></div>
+     <div class="field" id="additionalStartTimeWrap" style="display:none"><label>শুরু হওয়ার সময়</label><input id="additionalStartTime" type="time" step="60" placeholder="সময় লিখুন বা নির্বাচন করুন"></div>
+     <div class="field" id="additionalEndTimeWrap" style="display:none"><label>শেষ হওয়ার সময়</label><input id="additionalEndTime" type="time" step="60" placeholder="সময় লিখুন বা নির্বাচন করুন"></div>
+     <div class="field"><label>অনুষ্ঠান/কর্মসূচীর সময়কাল</label><input id="programPeriod" placeholder="যেমন: ১২/১১/২০২৬ হতে ১৪/১১/২০২৬"></div>
+     <div class="field"><label>পারমিশন</label><select id="additionalPermission"><option value="না">না</option><option value="হ্যাঁ">হ্যাঁ</option></select></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label>বিস্তারিত তথ্য</label><textarea id="additionalDetails" placeholder="বিস্তারিত তথ্য লিখুন"></textarea></div>
+    <div class="actions" style="margin-top:14px"><button class="btn green" onclick="saveAdditional()">Save / সংরক্ষণ</button><button class="btn orange" onclick="resetAdditionalForm()">নতুন তথ্য</button><button class="btn gray" onclick="showPage('additionalSearch')">সার্চে ফিরে যান</button></div><div id="additionalFormMessage"></div>
+   </div></section>
+
+   <!-- INFORMANT MASTER -->
+   <section id="informants" class="page hidden">
+    <div class="card"><h3 class="section">এন্ট্রিকৃত তথ্যদাতার নাম</h3><input type="hidden" id="informantId">
+     <div class="grid">
+      <div class="field"><label>তথ্য দাতার নাম *</label><input id="masterInformantName"></div>
+      <div class="field"><label>পদবী</label><input id="masterInformantDesignation"></div>
+      <div class="field"><label>বিপি নম্বর</label><input id="masterInformantBP"></div>
+      <div class="field"><label>কর্মরত ইউনিট</label><input id="masterInformantUnit"></div>
+     </div>
+     <div class="actions"><button class="btn green" onclick="saveInformantMaster()">Save / সংরক্ষণ</button><button class="btn orange" onclick="resetInformantMaster()">নতুন তথ্য</button></div><div id="informantMessage"></div>
+    </div>
+    <div class="card"><h3 class="section">তথ্যদাতার তালিকা</h3><div id="informantsTable" class="table-wrap"></div></div>
+   </section>
+
+   <!-- INFORMATION TYPE MASTER -->
+   <section id="informationTypes" class="page hidden">
+    <div class="card"><h3 class="section">এন্ট্রি তথ্যের ধরণ</h3><input type="hidden" id="typeId">
+     <div class="field"><label>নতুন তথ্যের ধরণ *</label><input id="masterInformationType" placeholder="যেমন: রাজনৈতিক" onkeydown="if(event.key==='Enter'){event.preventDefault();addSubTypeInput();}"></div>
+     <div class="field"><label>তথ্যের উপ-ধরণসমূহ (প্রতিটি লিখে Enter চাপুন)</label><div id="subTypeInputs"></div><button type="button" class="btn gray small-btn" onclick="addSubTypeInput()">＋ উপ-ধরণ যোগ করুন</button></div>
+     <div class="actions"><button class="btn green" onclick="saveInformationTypeMaster()">Save / সংরক্ষণ</button><button class="btn orange" onclick="resetInformationTypeMaster()">নতুন তথ্য</button></div><div id="typeMessage"></div>
+    </div>
+    <div class="card"><h3 class="section">তথ্যের ধরণের তালিকা</h3><div id="informationTypesTable" class="table-wrap"></div></div>
+   </section>
+
+   <section id="additionalSearch" class="page hidden">
+    <div class="card"><h3 class="section">All Report Search</h3><div class="filters">
+     <div class="field"><label>তথ্যের অবস্থা *</label><select id="additionalSearchStatus"><option value="ALL">সকল অবস্থা / ALL</option><option value="অগ্রীম রিপোর্ট">অগ্রীম রিপোর্ট</option><option value="ফ্লাশ রিপোর্ট">ফ্লাশ রিপোর্ট</option><option value="সংঘটিত">সংঘটিতা</option><option value="অনুষ্ঠিত">অনুষ্ঠিত</option></select></div>
+     <div class="field"><label>তথ্যের ধরণ *</label><select id="additionalSearchType" onchange="fillAdditionalSearchSubTypes()"></select></div>
+     <div class="field"><label>তথ্যের উপ-ধরণসমূহ</label><select id="additionalSearchSubType"><option value="ALL">সকল উপ-ধরণ / ALL</option></select></div>
+     <div class="field"><label>তারিখ হতে</label><input type="date" id="additionalFrom"></div>
+     <div class="field"><label>তারিখ পর্যন্ত</label><input type="date" id="additionalTo"></div>
+     <div class="field"><label>থানার নাম</label><select id="additionalSearchUpazila"><option value="ALL">সকল থানা</option><option>মানিকগঞ্জ সদর</option><option>সাটুরিয়া</option><option>সিংগাইর</option><option>হরিরামপুর</option><option>শিবালয়</option><option>ঘিওর</option><option>দৌলতপুর</option></select></div>
+    </div><div class="actions"><button class="btn" onclick="loadAdditionalSearch()">Search</button><button class="btn gray" onclick="resetAdditionalSearch()">Reset</button><button class="btn green" onclick="showPage('additionalEntry');resetAdditionalForm()">নতুন তথ্য এন্ট্রি</button></div><div id="additionalSearchTable" class="table-wrap" style="margin-top:15px"></div></div>
+    <div class="card"><h3 class="section">হেডলাইন ভিত্তিক বিস্তারিত রিপোর্ট</h3><div id="additionalReportContent">রিপোর্ট দেখতে তালিকার Report বাটনে ক্লিক করুন।</div></div>
+   </section>
+
+   <!-- REPORT -->
+   <section id="report" class="page hidden">
+    <div class="card no-print">
+     <h3 class="section">প্রতিবেদন তৈরি ও প্রিন্ট</h3>
+     <div class="filters">
+      <div class="field">
+       <label>প্রতিবেদনের ধরন</label>
+       <select id="reportPeriod" onchange="reportPeriodChanged()">
+        <option value="day">দৈনিক</option>
+        <option value="month">মাসিক</option>
+        <option value="year">বার্ষিক</option>
+        <option value="range">তারিখ থেকে তারিখ</option>
+        <option value="all">সকল সময়</option>
+       </select>
+      </div>
+      <div class="field" id="reportDateOne">
+       <label>তারিখ</label>
+       <input type="date" id="reportDate">
+      </div>
+      <div class="field hidden" id="reportDateTwo">
+       <label>শেষ তারিখ</label>
+       <input type="date" id="reportTo">
+      </div>
+      <div class="field">
+       <label>ইভেন্টের হেড</label>
+       <select id="reportCategory"></select>
+      </div>
+      <div class="field">
+       <label>উপজেলা</label>
+       <select id="reportUpazila">
+        <option value="ALL">সকল উপজেলা</option>
+        <option>মানিকগঞ্জ সদর</option>
+        <option>সাটুরিয়া</option>
+        <option>সিংগাইর</option>
+        <option>হরিরামপুর</option>
+        <option>শিবালয়</option>
+        <option>ঘিওর</option>
+        <option>দৌলতপুর</option>
+       </select>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn" onclick="generateReport()">প্রতিবেদন তৈরি</button>
+      <button class="btn green" onclick="window.print()">Print Report</button>
+      <button class="btn" onclick="downloadPrintedReport()">Download</button>
+     </div>
+    </div>
+
+    <div id="reportArea" class="card">
+     <div class="report-head">
+      <h2>প্রাত্যহিক ইভেন্ট ক্যালেন্ডার</h2>
+      <div id="reportDateHeading"></div>
+      <p>জেলা: মানিকগঞ্জ</p>
+     </div>
+     <div id="reportContent">
+      প্রতিবেদন তৈরি করার জন্য উপরের অপশন ব্যবহার করুন।
+     </div>
+    </div>
+   </section>
+
+   <!-- PASSWORD -->
+   <section id="password" class="page hidden">
+    <div class="card" style="max-width:500px">
+     <h3 class="section">Change Password</h3>
+     <div class="field">
+      <label>পুরাতন পাসওয়ার্ড</label>
+      <input type="password" id="oldPassword">
+     </div>
+     <div class="field">
+      <label>নতুন পাসওয়ার্ড</label>
+      <input type="password" id="newPassword">
+     </div>
+     <div class="field">
+      <label>নতুন পাসওয়ার্ড পুনরায় লিখুন</label>
+      <input type="password" id="confirmPassword">
+     </div>
+     <button class="btn green" onclick="changePassword()">পাসওয়ার্ড পরিবর্তন</button>
+     <div id="passwordMessage"></div>
+    </div>
+   </section>
+
+  </main>
+ </div>
+</div>
+
+<script>
+let TOKEN = '';
+let USER = {};
+let CATS = [];
+let LAST_EVENTS = [];
+let TODAY_EVENTS = [];
+let TOMORROW_EVENTS = [];
+let TODAY_ADDITIONAL = [];
+let TOMORROW_ADDITIONAL = [];
+let INFO_TYPES = [];
+let INFO_TYPE_DETAILS = [];
+
+const $ = id => document.getElementById(id);
+
+function todayISO(){
+ const d = new Date();
+ return d.getFullYear() + '-' +
+  String(d.getMonth()+1).padStart(2,'0') + '-' +
+  String(d.getDate()).padStart(2,'0');
+}
+
+function escapeHTML(v){
+ return String(v == null ? '' : v).replace(/[&<>"']/g,
+  c => ({
+   '&':'&amp;','<':'&lt;','>':'&gt;',
+   '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function msg(id,text,ok){
+ $(id).innerHTML =
+  '<div class="message '+(ok?'success':'error')+'">'+
+  escapeHTML(text)+'</div>';
+}
+
+function serverError(err){
+ alert(err && err.message ? err.message : String(err));
+}
+
+function login(){
+ const u = $('username').value.trim();
+ const p = $('password').value;
+
+ google.script.run
+ .withSuccessHandler(res=>{
+  if(!res.success){
+   msg('loginMessage',res.message,false);
+   return;
+  }
+
+  TOKEN = res.token;
+  USER = res;
+
+  $('loginPage').classList.add('hidden');
+  $('appPage').classList.remove('hidden');
+
+  $('userLabel').textContent = 'User: '+res.username+' | ';
+  $('todayLabel').textContent = todayISO();
+
+  initialize();
+ })
+ .withFailureHandler(serverError)
+ .login(u,p);
+}
+
+function initialize(){
+ google.script.run
+ .withSuccessHandler(data=>{
+  CATS = data.categories || [];
+  fillCategories();
+  // Search menu Event Head options come only from saved Add New Information records.
+  fillRecordEventHeads(data.eventHeads || []);
+  fillRecordSearchSuggestions(data.vipNames || []);
+
+  // Load the Information Type dropdown from Code.gs
+  INFO_TYPES = data.informationTypes || [];
+  window.INFORMATION_STATUSES = data.informationStatuses || ['অগ্রীম রিপোর্ট','সংঘটিত','অনুষ্ঠিত','ফ্লাশ রিপোর্ট'];
+  window.INFORMANTS = data.informants || [];
+  fillInformationTypes();
+  loadInformationTypes();
+  fillInformationStatuses();
+  fillInformants();
+
+  if($('filterDate')) $('filterDate').value = todayISO();
+  $('reportDate').value = todayISO();
+  $('eventDate').value = todayISO(); $('additionalDate').value = todayISO(); $('additionalSearchType').value='ALL';
+  $('calendarMonth').value = todayISO().slice(0,7);
+
+  showPage('dashboard');
+  loadDashboard();
+  loadToday();
+ })
+ .withFailureHandler(serverError)
+ .getAppData(TOKEN);
+}
+
+const VIP_EVENT_HEADS=['মন্ত্রী','প্রতিমন্ত্রী','উপমন্ত্রী','বিচারপতি','বিদেশী নাগরিক','বিভাগীয় কমিশনার','দুদক চেয়ারম্যান','দুদক কমিশনার','প্রধান নির্বাচন কমিশনার','নির্বাচন কমিশনার','প্রধান বিচারপতি','স্পীকার','ডেপুটি স্পীকার','বিরোধী দলীয় চিফ হুইপ','মন্ত্রী পরিষদ সচিব','প্রধানমন্ত্রীর মুখ্য সচিব','স্বরাষ্ট্র সচিব'];
+function fillCategories(){
+ ['filterCategory','recordCategory','reportCategory'].forEach(id=>{
+  const s=$(id); if(!s)return;
+  s.innerHTML='<option value="ALL">সকল হেড / ALL</option>';
+  CATS.forEach(c=>{const op=document.createElement('option');op.value=c;op.textContent=c;s.appendChild(op);});
+ });
+ const eventHead=$('category');
+ if(eventHead){
+  eventHead.innerHTML='<option value="">নির্বাচন করুন</option>';
+  VIP_EVENT_HEADS.forEach(c=>{const op=document.createElement('option');op.value=c;op.textContent=c;eventHead.appendChild(op);});
+  const other=document.createElement('option');other.value='__OTHER__';other.textContent='অন্যান্য / নিজে লিখুন';eventHead.appendChild(other);
+ }
+ fillDashboardEventTypes();
+}
+function fillRecordEventHeads(heads){
+ const select=$('recordCategory');
+ if(!select)return;
+ // Search menu uses this fixed Event Head list only; previous/saved dynamic values are excluded.
+ const searchHeads=['মন্ত্রী','প্রতিমন্ত্রী','উপমন্ত্রী','বিচারপতি','বিদেশী নাগরিক','বিভাগীয় কমিশনার','দুদক চেয়ারম্যান','দুদক কমিশনার','প্রধান নির্বাচন কমিশনাল','নির্বাচন কমিশনার','প্রধান বিচারপতি','স্পীকার','ডেপুটি স্পীকার','বিরোধী দলীয় চিফ হুইপ','মন্ত্রী পরিষদ সচিব','প্রধানমন্ত্রীর মুখ্য সচিব','স্বরাষ্ট্র সচিব'];
+ select.innerHTML='<option value="ALL">সকল হেড / ALL</option>';
+ searchHeads.forEach(head=>{
+  const option=document.createElement('option');option.value=head;option.textContent=head;select.appendChild(option);
+ });
+ const other=document.createElement('option');other.value='__OTHER__';other.textContent='অন্যান্য / নিজে লিখুন';select.appendChild(other);
+ select.value='ALL';
+ toggleRecordOtherEventHead();
+}
+function toggleRecordOtherEventHead(){
+ const isOther=$('recordCategory')&&$('recordCategory').value==='__OTHER__';
+ const input=$('recordOtherEventHead');
+ if(!input)return;
+ input.classList.toggle('hidden',!isOther);
+ if(!isOther)input.value='';
+}
+function fillRecordSearchSuggestions(names){
+ const list=$('recordSearchSuggestions');
+ if(!list)return;
+ list.innerHTML='';
+ [...new Set((Array.isArray(names)?names:[]).map(v=>String(v||'').trim()).filter(Boolean))]
+  .sort((a,b)=>a.localeCompare(b,'bn'))
+  .forEach(name=>{
+   const option=document.createElement('option');
+   option.value=name;
+   list.appendChild(option);
+  });
+}
+function refreshRecordSearchChoices(eventHead,vipName){
+ const category=String(eventHead||'').trim();
+ const name=String(vipName||'').trim();
+ const list=$('recordSearchSuggestions');
+ if(name&&list&&!Array.from(list.options).some(o=>o.value===name)){
+  const option=document.createElement('option');option.value=name;list.appendChild(option);
+ }
+}
+function toggleOtherEventHead(){
+ const isOther=$('category').value==='__OTHER__';
+ $('otherEventHead').classList.toggle('hidden',!isOther);
+ if(!isOther)$('otherEventHead').value='';
+}
+
+function fillDashboardEventTypes(serverTypes){
+ const s=$('dashboardEventType');
+ if(!s)return;
+ const old=s.value||'ALL';
+ const options=[...new Set([...(CATS||[]),...(INFO_TYPES||[]),...(Array.isArray(serverTypes)?serverTypes:[])])]
+  .map(v=>String(v||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'bn'));
+ s.innerHTML='<option value="ALL">সকল ধরণ</option>';
+ options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);});
+ s.value=options.includes(old)?old:'ALL';
+}
+
+function fillInformationTypes(){
+ ['informationType','additionalSearchType'].forEach((id,index)=>{
+  const s=$(id); if(!s)return;
+  s.innerHTML=index===0?'<option value="">নির্বাচন করুন</option>':'<option value="ALL">সকল তথ্যের ধরণ / ALL</option>';
+  INFO_TYPES.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;s.appendChild(o);});
+ });
+ fillDashboardEventTypes();
+ fillAdditionalSearchSubTypes();
+}
+function fillAdditionalSearchSubTypes(){
+ const select=$('additionalSearchSubType'); if(!select)return;
+ const previous=select.value||'ALL';
+ const selectedType=$('additionalSearchType')?.value||'ALL';
+ let details=Array.isArray(INFO_TYPE_DETAILS)?INFO_TYPE_DETAILS:[];
+ if(selectedType!=='ALL') details=details.filter(x=>String(x.type||'')===selectedType);
+ const values=[...new Set(details.flatMap(x=>Array.isArray(x.subTypes)?x.subTypes:[]).map(x=>String(x||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));
+ select.innerHTML='<option value="ALL">সকল উপ-ধরণ / ALL</option>';
+ values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;select.appendChild(o);});
+ select.value=values.includes(previous)?previous:'ALL';
+}
+function fillInformationStatuses(){
+ const statuses=window.INFORMATION_STATUSES||['অগ্রীম রিপোর্ট','সংঘটিত','অনুষ্ঠিত','ফ্লাশ রিপোর্ট'];
+ const entrySelect=$('informationStatus');
+ if(entrySelect){
+  entrySelect.innerHTML='<option value="">নির্বাচন করুন</option>';
+  statuses.forEach(t=>{
+   const o=document.createElement('option');o.value=t;o.textContent=t;entrySelect.appendChild(o);
+  });
+ }
+ const dashboardSelect=$('dashboardInformationStatus');
+ if(dashboardSelect){
+  const old=dashboardSelect.value||'ALL';
+  dashboardSelect.innerHTML='<option value="ALL">সকল অবস্থা</option>';
+  statuses.forEach(t=>{
+   const o=document.createElement('option');o.value=t;o.textContent=t;dashboardSelect.appendChild(o);
+  });
+  dashboardSelect.value=statuses.includes(old)?old:'ALL';
+ }
+ toggleAdditionalAdvanceTimes();
+}
+function fillInformants(){
+ const s=$('informantSelect'); if(!s)return;
+ s.innerHTML='<option value="">তথ্যদাতা নির্বাচন করুন</option>';
+ (window.INFORMANTS||[]).forEach(p=>{
+  const o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o);
+ });
+}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>
+  p.classList.add('hidden'));
+
+ $(id).classList.remove('hidden');
+
+ if(btn){
+  document.querySelectorAll('.sidebar button')
+   .forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+ }
+
+ if(id==='today') loadToday();
+ if(id==='tomorrow') loadTomorrow();
+ if(id==='records') loadRecords();
+ if(id==='additionalSearch') loadAdditionalSearch();
+ if(id==='informants') loadInformants();
+ if(id==='informationTypes') loadInformationTypes();
+ if(id==='calendar') loadCalendar();
+ if(id==='report') generateReport();
+}
+
+function periodChanged(){loadDashboard();}
+
+function reportPeriodChanged(){
+ const p=$('reportPeriod').value;
+ $('reportDateOne').classList.toggle('hidden',p==='all');
+ $('reportDateTwo').classList.toggle('hidden',p!=='range');
+ if(p==='month') $('reportDate').value=todayISO().slice(0,7)+'-01';
+ if(p==='year') $('reportDate').value=todayISO().slice(0,4)+'-01-01';
+}
+
+function makeFilters(prefix){
+ const p=$(prefix+'Period').value;
+ let from='',to='';
+
+ if(p==='day'){
+  from=$(prefix==='report'?'reportDate':'filterDate').value;
+  to=from;
+ }
+ if(p==='month'){
+  const d=$(prefix==='report'?'reportDate':'filterDate').value;
+  from=d.slice(0,7)+'-01';
+  const dt=new Date(d.slice(0,7)+'-01T12:00:00');
+  dt.setMonth(dt.getMonth()+1);
+  to=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-01';
+  to=new Date(new Date(to+'T12:00:00')-86400000)
+   .toISOString().slice(0,10);
+ }
+ if(p==='year'){
+  const y=$(prefix==='report'?'reportDate':'filterDate').value.slice(0,4);
+  from=y+'-01-01';to=y+'-12-31';
+ }
+ if(p==='range'){
+  from=$(prefix==='report'?'reportDate':'filterDate').value;
+  to=$(prefix==='report'?'reportTo':'filterTo').value;
+ }
+ return {from:from,to:to};
+}
+
+function dashboardFilters(){return {bucket:$('period').value||'all',eventType:$('dashboardEventType')?$('dashboardEventType').value:'ALL',informationStatus:$('dashboardInformationStatus')?$('dashboardInformationStatus').value:'ALL',category:$('filterCategory').value,upazila:$('filterUpazila').value,search:$('filterSearch').value};}
+function selectDashboardBucket(bucket){$('period').value=bucket;loadDashboard();}
+function resetDashboardEventType(){if($('dashboardEventType'))$('dashboardEventType').value='ALL';if($('dashboardInformationStatus'))$('dashboardInformationStatus').value='ALL';loadDashboard();}
+function loadDashboard(){google.script.run.withSuccessHandler(data=>{
+ // Refresh the dropdown from server data so newly saved master types and
+ // manually entered All Information Entry types appear without changing menus.
+ fillDashboardEventTypes(data.dashboardEventTypes||[]);
+ $('totalCount').textContent=data.total;$('tomorrowCount').textContent=data.tomorrow;$('ongoingCount').textContent=data.ongoing;
+ $('currentMonthCount').textContent=data.currentMonth;$('nextMonthCount').textContent=data.nextMonth;$('nextYearCount').textContent=data.nextYear;
+ let html='<table><tr><th>ক্রমিক</th><th>ইভেন্টের হেড/ধরণ</th><th>মোট সংখ্যা</th></tr>',i=1;
+ Object.keys(data.counts||{}).sort().forEach(c=>{html+='<tr><td>'+i+++'</td><td>'+escapeHTML(c)+'</td><td>'+data.counts[c]+'</td></tr>';});
+ $('categoryStats').innerHTML=html+'</table>';LAST_EVENTS=data.events||[];$('dashboardTable').innerHTML=eventTable(LAST_EVENTS);
+ google.script.run.withSuccessHandler(a=>{
+  $('advanceTotal').textContent=a.total||0;
+  $('advanceNear').textContent=a.next24Hours||0;
+  const rows=a.rows||[];
+  let t='<table><tr><th>ক্রমিক</th><th>তারিখ</th><th>তথ্যের ধরণ</th><th>হেডলাইন</th><th>থানা</th><th>তথ্যদাতা</th><th>অবস্থা</th></tr>';
+  rows.forEach((r,i)=>{t+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(r.dashboardDate||r.Comments||r["Event Date"])+'</td><td>'+escapeHTML(r["Event Head"])+'</td><td>'+escapeHTML(r["Information Subject"])+'</td><td>'+escapeHTML(r.Upazila)+'</td><td>'+escapeHTML(r["Informant Name"])+'</td><td>'+escapeHTML(r["Information Status"])+'</td></tr>';});
+  $('advanceDashboardTable').innerHTML=rows.length?t+'</table>':'<p>পরবর্তী দুই দিনে কোনো অগ্রীম তথ্য পাওয়া যায়নি।</p>';
+ }).withFailureHandler(serverError).getAdvanceDashboardData(TOKEN);
+}).withFailureHandler(serverError).getDashboard(TOKEN,dashboardFilters());}
+
+function eventTable(events){
+ if(!events.length) return '<p>কোনো তথ্য পাওয়া যায়নি।</p>';
+
+ let h='<table><tr><th>ক্রমিক</th><th>তারিখ ও সময়</th><th>হেড</th><th>বিষয়</th><th>স্থান</th><th>অবস্থা</th><th class="no-print">Action</th></tr>';
+
+ events.forEach((e,i)=>{
+  h+='<tr>'+
+   '<td>'+(i+1)+'</td>'+
+   '<td>'+escapeHTML(e['Event Date'])+'<br>'+
+   escapeHTML(e['Start Time'])+' - '+escapeHTML(e['End Time'])+'</td>'+
+   '<td>'+escapeHTML(e['Event Head'])+'</td>'+
+   '<td>'+escapeHTML(e['Information Subject'])+'</td>'+
+   '<td>'+escapeHTML(e.Location)+'<br>'+escapeHTML(e.Upazila)+'</td>'+
+   '<td>'+escapeHTML(e.Status)+'</td>'+
+   '<td class="no-print">'+
+   '<button class="btn small-btn" onclick="viewEvent(\''+
+   escapeHTML(e['Event ID'])+'\')">View</button> '+
+   '<button class="btn orange small-btn" onclick="editEvent(\''+
+   escapeHTML(e['Event ID'])+'\')">Edit</button> '+
+   (USER.role==='Admin'?
+   '<button class="btn red small-btn" onclick="removeEvent(\''+
+   escapeHTML(e['Event ID'])+'\')">Delete</button>':'')+
+   '</td></tr>';
+ });
+
+ return h+'</table>';
+}
+
+function banglaDigits(value){
+ return String(value).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+}
+
+function displayReportDate(isoDate){
+ const p=String(isoDate || '').split('-');
+ if(p.length!==3)return isoDate || '';
+ return 'তারিখ- ' + banglaDigits(p[2]+'/'+p[1]+'/'+p[0]) + ' খ্রি.';
+}
+
+function displayReportTime(value){
+ if(!value)return '—';
+ const raw=String(value).trim();
+ const match=raw.match(/^(\d{1,2}):(\d{2})$/);
+ if(!match)return escapeHTML(raw);
+ const hour=Number(match[1]);
+ const minute=match[2];
+ let period='রাত';
+ if(hour>=0 && hour<=4) period='ভোর';
+ else if(hour>=5 && hour<=10) period='সকাল';
+ else if(hour>=11 && hour<=15) period='বেলা';
+ else if(hour>=16 && hour<=17) period='বিকাল';
+ else if(hour>=18 && hour<=19) period='সন্ধ্যা';
+ const timeText=banglaDigits(String(hour).padStart(2,'0')+'.'+minute);
+ return period+' '+timeText+' ঘটিকা';
+}
+
+function renderDailyReport(events, additional){
+ const vipEvents=Array.isArray(events)?events:[];
+ const advance=Array.isArray(additional)?additional:[];
+ const isPolitical=r=>String(r['Event Head']||'').trim().includes('রাজনৈতিক');
+ const politicalEvents=advance.filter(isPolitical);
+ const otherEvents=advance.filter(r=>!isPolitical(r));
+ let html='';
+
+ // Part 1: Political advance entries.
+ html+='<div class="report-section"><h3>রাজনৈতিক কর্মসূচী সংক্রান্ত তথ্যঃ</h3>';
+ if(politicalEvents.length){
+  html+='<table><thead><tr><th>ক্রমিক নম্বর</th><th>কর্মসূচীর বিবরণ</th><th>শুরুর হওয়ার সময়</th><th>শেষ হওয়ার সময়</th><th>মন্তব্য</th></tr></thead><tbody>';
+  politicalEvents.forEach((r,i)=>{
+   html+='<tr><td>'+banglaDigits(i+1)+'</td><td>'+escapeHTML(r['Information Subject']||'')+'</td><td>'+displayReportTime(r['Start Time']||'')+'</td><td>'+displayReportTime(r['End Time']||'')+'</td><td>'+escapeHTML(r.Comments||'')+'</td></tr>';
+  });
+  html+='</tbody></table>';
+ }else html+='<p>কোনো রাজনৈতিক কর্মসূচির অগ্রীম তথ্য পাওয়া যায়নি।</p>';
+ html+='</div>';
+
+ // Part 2: All non-political advance entries.
+ html+='<div class="report-section"><h3>সামাজিক/ধর্মীয় ও অন্যান্যঃ</h3>';
+ if(otherEvents.length){
+  html+='<table><thead><tr><th>ক্রমিক নম্বর</th><th>কর্মসূচীর বিবরণ</th><th>শুরুর হওয়ার সময়</th><th>শেষ হওয়ার সময়</th><th>মন্তব্য</th></tr></thead><tbody>';
+  otherEvents.forEach((r,i)=>{
+   html+='<tr><td>'+banglaDigits(i+1)+'</td><td>'+escapeHTML(r['Information Subject']||'')+'</td><td>'+displayReportTime(r['Start Time']||'')+'</td><td>'+displayReportTime(r['End Time']||'')+'</td><td>'+escapeHTML(r.Comments||'')+'</td></tr>';
+  });
+  html+='</tbody></table>';
+ }else html+='<p>কোনো সামাজিক/ধর্মীয়/অন্যান্য অগ্রীম তথ্য পাওয়া যায়নি।</p>';
+ html+='</div>';
+
+ // Part 3: VIP/VVIP/visitor movement from Add New Information.
+ html+='<div class="report-section"><h3>ভিভিআইপি/ভিআইপি গমনাগমন সংক্রান্তঃ</h3>';
+ if(vipEvents.length){
+  html+='<table><thead><tr><th>ক্রমিক নম্বর</th><th>ভিভিআইপি/ভিআইপি/সফরকারীর নাম</th><th>যাত্রাস্থলের নাম</th><th>যাত্রার সময়</th><th>কর্মসূচী/অনুষ্ঠান/অবস্থান স্থল</th><th>উপস্থিতির সময়</th><th>গমনাগমনের মাধ্যম</th></tr></thead><tbody>';
+  vipEvents.forEach((e,i)=>{
+   let schedule=[];
+   try{schedule=typeof e['Movement Details']==='string'?JSON.parse(e['Movement Details']||'[]'):(e['Movement Details']||[]);}catch(err){schedule=[];}
+   if(!Array.isArray(schedule))schedule=[];
+   if(!schedule.length)schedule=[{travelLocation:'',travelTime:e['Start Time']||'',programLocation:e.Description||e.Location||'',presenceTime:e['End Time']||''}];
+   schedule.forEach((m,j)=>{
+    html+='<tr><td>'+(j===0?banglaDigits(i+1):'')+'</td><td>'+(j===0?escapeHTML(e['VIP Name']||e['Information Subject']||''):'')+'</td><td>'+escapeHTML(m.travelLocation||'')+'</td><td>'+displayReportTime(m.travelTime||'')+'</td><td>'+escapeHTML(m.programLocation||'')+'</td><td>'+displayReportTime(m.presenceTime||'')+'</td><td>'+(j===0?escapeHTML(e.Transport||''):'')+'</td></tr>';
+   });
+  });
+  html+='</tbody></table>';
+ }else html+='<p>কোনো ভিভিআইপি/ভিআইপি/সফরকারীর গমনাগমনের তথ্য পাওয়া যায়নি।</p>';
+ html+='</div>';
+ return html;
+}
+
+function loadDailyReport(dayOffset, pageName){
+ const headingId=pageName==='today'?'todayHeading':'tomorrowHeading';
+ const contentId=pageName==='today'?'todayReportContent':'tomorrowReportContent';
+ $(contentId).innerHTML='তথ্য লোড হচ্ছে...';
+
+ google.script.run
+ .withSuccessHandler(result=>{
+  $(headingId).textContent=displayReportDate(result.date);
+  if(pageName==='today') TODAY_EVENTS=result.events||[]; else TOMORROW_EVENTS=result.events||[];
+  const adv=(result.additional||[]);
+  if(pageName==='today') TODAY_ADDITIONAL=adv; else TOMORROW_ADDITIONAL=adv;
+  $(contentId).innerHTML=renderDailyReport(result.events || [],adv);
+ })
+ .withFailureHandler(serverError)
+ .getDailyEventsReport(TOKEN,dayOffset);
+}
+
+function loadToday(){
+ loadDailyReport(0,'today');
+}
+
+function loadTomorrow(){
+ loadDailyReport(1,'tomorrow');
+}
+
+function loadRecords(){
+ const f={
+  search:$('recordSearch').value,
+  category:$('recordCategory').value==='__OTHER__'?$('recordOtherEventHead').value.trim():$('recordCategory').value,
+  from:$('recordFrom').value,
+  to:$('recordTo').value
+ };
+
+ google.script.run
+ .withSuccessHandler(events=>{
+  $('recordsTable').innerHTML=eventTable(events);
+ })
+ .withFailureHandler(serverError)
+ .searchEvents(TOKEN,f);
+}
+
+function resetRecords(){
+ $('recordSearch').value='';
+ $('recordCategory').value='ALL';
+ $('recordOtherEventHead').value='';
+ toggleRecordOtherEventHead();
+ $('recordFrom').value='';
+ $('recordTo').value='';
+ loadRecords();
+}
+
+function resetFilters(){$('period').value='all';$('filterCategory').value='ALL';$('filterUpazila').value='ALL';$('filterSearch').value='';if($('dashboardEventType'))$('dashboardEventType').value='ALL';if($('dashboardInformationStatus'))$('dashboardInformationStatus').value='ALL';loadDashboard();}
+
+function addTravelScheduleRow(values){
+ values=values||{};
+ const wrap=$('travelScheduleRows');
+ const row=document.createElement('div');
+ row.className='grid travel-schedule-row';
+ row.style.cssText='grid-template-columns:1.15fr .8fr 1.4fr .8fr auto;gap:8px;align-items:end;margin:8px 0';
+ row.innerHTML='<div class="field"><label>যাত্রাস্থলের নাম</label><input type="text" class="travel-location" placeholder="যাত্রাস্থল"></div>'+ 
+  '<div class="field"><label>যাত্রার সময়</label><input type="time" class="travel-time"></div>'+ 
+  '<div class="field"><label>কর্মসূচী/অনুষ্ঠান/অবস্থান স্থল</label><input type="text" class="program-location" placeholder="কর্মসূচী/অনুষ্ঠান/অবস্থান স্থল"></div>'+ 
+  '<div class="field"><label>উপস্থিতির সময়</label><input type="time" class="presence-time"></div>'+ 
+  '<button type="button" class="btn red small-btn remove-travel-row" title="লাইন বাদ দিন">−</button>';
+ row.querySelector('.travel-location').value=values.travelLocation||'';
+ row.querySelector('.travel-time').value=values.travelTime||'';
+ row.querySelector('.program-location').value=values.programLocation||'';
+ row.querySelector('.presence-time').value=values.presenceTime||'';
+ row.querySelectorAll('input').forEach(inp=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();addTravelScheduleRow();}}));
+ row.querySelector('.remove-travel-row').addEventListener('click',()=>{if(wrap.children.length>1)row.remove();else row.querySelectorAll('input').forEach(i=>i.value='');});
+ wrap.appendChild(row);
+}
+function collectTravelSchedule(){
+ return [...$('travelScheduleRows').querySelectorAll('.travel-schedule-row')].map(row=>({travelLocation:row.querySelector('.travel-location').value.trim(),travelTime:row.querySelector('.travel-time').value,programLocation:row.querySelector('.program-location').value.trim(),presenceTime:row.querySelector('.presence-time').value})).filter(x=>x.travelLocation||x.travelTime||x.programLocation||x.presenceTime);
+}
+function setTravelSchedule(raw){
+ $('travelScheduleRows').innerHTML='';
+ let rows=[];
+ try{rows=typeof raw==='string'&&raw.trim()?JSON.parse(raw):Array.isArray(raw)?raw:[];}catch(e){rows=[];}
+ if(!Array.isArray(rows)||!rows.length){
+  if(typeof raw==='string'&&raw.trim()&&!raw.trim().startsWith('[')){
+   rows=[{travelTime:'',presenceTime:''}];
+  }else rows=[{}];
+ }
+ rows.forEach(r=>addTravelScheduleRow(r));
+}
+function newEvent(){
+ $('eventId').value='';$('formHeading').textContent='নতুন তথ্য সংযোজন';
+ ['eventDate','organizer','vipName','comments','otherEventHead'].forEach(id=>$(id).value='');
+ $('eventDate').value=todayISO();$('category').value='';toggleOtherEventHead();
+ $('transport').value='';setTravelSchedule([]);
+ $('formMessage').innerHTML='';
+}
+function saveEvent(){
+ const schedule=collectTravelSchedule();
+ const selectedHead=$('category').value;
+ const category=selectedHead==='__OTHER__'?$('otherEventHead').value.trim():selectedHead;
+ const data={
+  id:$('eventId').value,subject:$('vipName').value.trim()||category,category:category,
+  date:$('eventDate').value,startTime:schedule.length?schedule[0].travelTime:'',
+  endTime:schedule.length?schedule[0].presenceTime:'',upazila:'',
+  location:'',organizer:$('organizer').value.trim(),party:'',
+  vipName:$('vipName').value.trim(),movement:JSON.stringify(schedule),transport:$('transport').value,
+  comments:$('comments').value.trim(),source:'',description:'',status:'',permission:'না'
+ };
+ if(!data.category||!data.date){msg('formMessage','ইভেন্টের হেড এবং আগমনের তারিখ অবশ্যই দিতে হবে।',false);return;}
+ if(selectedHead==='__OTHER__'&&!data.category){msg('formMessage','অন্যান্য ইভেন্টের হেড লিখুন।',false);return;}
+ google.script.run.withSuccessHandler(res=>{
+  msg('formMessage',res.message,true);$('eventId').value=res.id;$('formHeading').textContent='তথ্য সম্পাদনা';
+  refreshRecordSearchChoices(category,data.vipName);
+  loadDashboard();
+ }).withFailureHandler(err=>msg('formMessage',err.message,false)).saveEvent(TOKEN,data);
+}
+function editEvent(id){
+ google.script.run.withSuccessHandler(e=>{
+  showPage('form');$('eventId').value=e['Event ID'];$('formHeading').textContent='তথ্য সম্পাদনা';
+  const head=String(e['Event Head']||'');
+  if(VIP_EVENT_HEADS.includes(head)){$('category').value=head;$('otherEventHead').value='';}
+  else{$('category').value='__OTHER__';$('otherEventHead').value=head;}
+  toggleOtherEventHead();$('eventDate').value=e['Event Date']||'';
+  $('organizer').value=e.Organizer||'';$('vipName').value=e['VIP Name']||e['Information Subject']||'';
+  $('transport').value=e.Transport||'';$('comments').value=e.Comments||'';
+  setTravelSchedule(e['Movement Details']||JSON.stringify([{travelTime:e['Start Time']||'',presenceTime:e['End Time']||''}]));
+ }).withFailureHandler(serverError).getEvent(TOKEN,id);
+}
+
+function viewEvent(id){
+ google.script.run
+ .withSuccessHandler(e=>{
+  let text='ইভেন্টের বিস্তারিত তথ্য\n\n';
+  Object.keys(e).forEach(k=>{
+   text+=k+': '+e[k]+'\n';
+  });
+  alert(text);
+ })
+ .withFailureHandler(serverError)
+ .getEvent(TOKEN,id);
+}
+
+function removeEvent(id){
+ if(!confirm('আপনি কি নিশ্চিতভাবে এই তথ্য মুছে ফেলতে চান?'))return;
+
+ google.script.run
+ .withSuccessHandler(()=>{
+  alert('তথ্য মুছে ফেলা হয়েছে।');
+  loadRecords();
+  loadDashboard();
+ })
+ .withFailureHandler(serverError)
+ .deleteEvent(TOKEN,id);
+}
+
+function loadCalendar(){
+ const month=$('calendarMonth').value;
+ if(!month)return;
+
+ const from=month+'-01';
+ const d=new Date(month+'-01T12:00:00');
+ d.setMonth(d.getMonth()+1);
+ d.setDate(0);
+ const to=d.toISOString().slice(0,10);
+
+ google.script.run
+ .withSuccessHandler(events=>{
+  let h='<table><tr><th>তারিখ</th><th>তথ্যের ধরণ / ইভেন্টের হেড</th><th>হেডলাইন / সফরকারীর নাম</th><th>সময় / কর্মসূচির সময়কাল</th><th>বিস্তারিত তথ্য</th></tr>';
+
+  events.forEach(e=>{
+   const movement=String(e['Movement Details']||'');
+   let scheduleText='';
+   try{
+    const parsed=JSON.parse(movement);
+    if(Array.isArray(parsed)) scheduleText=parsed.map(x=>[x.travelLocation?'যাত্রাস্থল: '+x.travelLocation:'',x.travelTime?'যাত্রার সময়: '+x.travelTime:'',x.programLocation?'কর্মসূচী/অনুষ্ঠান/অবস্থান স্থল: '+x.programLocation:'',x.presenceTime?'উপস্থিতির সময়: '+x.presenceTime:''].filter(Boolean).join(' / ')).filter(Boolean).join(' ; ');
+   }catch(err){scheduleText=movement;}
+   const timeText=scheduleText||[e['Start Time'],e['End Time']].filter(Boolean).join(' - ')||e.Comments||'';
+   const detail=[e.Description,e.Transport,e.Organizer,e['Informant Name']?'তথ্যদাতা: '+e['Informant Name']:''].filter(Boolean).join(' | ');
+   h+='<tr><td>'+escapeHTML(e['Event Date'])+(e['Event End Date']&&e['Event End Date']!==e['Event Date']?'<br>থেকে '+escapeHTML(e['Event End Date']):'')+
+    '</td><td>'+escapeHTML(e['Event Head'])+
+    '</td><td>'+escapeHTML(e['Information Subject'])+
+    '</td><td>'+escapeHTML(timeText)+
+    '</td><td>'+escapeHTML(detail)+'</td></tr>';
+  });
+
+  $('calendarTable').innerHTML=h+'</table>';
+ })
+ .withFailureHandler(serverError)
+ .getCombinedCalendarEvents(TOKEN,from,to);
+}
+
+function openReportFromDashboard(){showPage('report');generateReport();}
+
+function generateReport(){
+ const p=$('reportPeriod').value;
+ const r=makeFilters('report');
+
+ const filters={
+  from:r.from,
+  to:r.to,
+  category:$('reportCategory').value,
+  upazila:$('reportUpazila').value
+ };
+
+ google.script.run
+ .withSuccessHandler(data=>{
+  const heading=filters.from ?
+   (filters.from===filters.to?filters.from:
+    filters.from+' থেকে '+filters.to) : 'সকল সময়';
+
+  $('reportDateHeading').textContent='তারিখ: '+heading;
+
+  let html='';
+  const selected=data.categories.filter(c=>c.events.length>0);
+
+  selected.forEach(group=>{
+   const cat=group.name;
+   const events=group.events;
+
+   html+='<div class="report-section"><h3>'+
+    escapeHTML(cat)+' :</h3>';
+
+   if(cat==='ভিভিআইপি আগমন'||cat==='ভিভিআইপি প্রস্থান'){
+    html+='<table><tr><th>ক্রমিক</th><th>ভিভিআইপির নাম</th><th>সফর সংক্রান্ত তথ্য</th><th>সময়</th><th>গমনাগমন</th></tr>';
+
+    events.forEach((e,i)=>{
+     html+='<tr><td>'+(i+1)+'</td>'+
+      '<td>'+escapeHTML(e['VIP Name']||e['Information Subject'])+'</td>'+
+      '<td>'+escapeHTML(e['Movement Details']||e.Description)+'</td>'+
+      '<td>'+escapeHTML(e['Start Time'])+'</td>'+
+      '<td>'+escapeHTML(e.Transport)+'</td></tr>';
+    });
+
+   }else if(cat==='রাজনৈতিক সভা-সমাবেশ'||
+            cat==='রাজনৈতিক প্রতিষ্ঠা দিবস'){
+
+    html+='<table><tr><th>ক্রমিক</th><th>কর্মসূচির বিবরণ</th><th>সভাস্থল</th><th>দলের নাম</th><th>শুরু</th><th>সমাপ্ত</th><th>মন্তব্য</th></tr>';
+
+    events.forEach((e,i)=>{
+     html+='<tr><td>'+(i+1)+'</td>'+
+      '<td>'+escapeHTML(e['Information Subject'])+'</td>'+
+      '<td>'+escapeHTML(e.Location)+'</td>'+
+      '<td>'+escapeHTML(e['Party Name']||e.Organizer)+'</td>'+
+      '<td>'+escapeHTML(e['Start Time'])+'</td>'+
+      '<td>'+escapeHTML(e['End Time'])+'</td>'+
+      '<td>'+escapeHTML(e.Comments)+'</td></tr>';
+    });
+
+   }else{
+    html+='<table><tr><th>ক্রমিক</th><th>ইভেন্ট ক্যালেন্ডার</th><th>শুরুর সময়</th><th>শেষ হওয়ার সময়</th><th>মন্তব্য</th></tr>';
+
+    events.forEach((e,i)=>{
+     const detail=[
+      e['Information Subject'],
+      e.Location,
+      e.Upazila
+     ].filter(Boolean).join(', ');
+
+     html+='<tr><td>'+(i+1)+'</td>'+
+      '<td>'+escapeHTML(detail)+'</td>'+
+      '<td>'+escapeHTML(e['Start Time'])+'</td>'+
+      '<td>'+escapeHTML(e['End Time'])+'</td>'+
+      '<td>'+escapeHTML(e.Comments)+'</td></tr>';
+    });
+   }
+
+   html+='</table></div>';
+  });
+
+  if(!html)html='<p>নির্বাচিত সময়সীমায় কোনো ইভেন্ট পাওয়া যায়নি।</p>';
+
+  $('reportContent').innerHTML=html;
+ })
+ .withFailureHandler(serverError)
+ .getReport(TOKEN,filters);
+}
+
+
+function toggleAdditionalAdvanceTimes(){
+ const status=String($('informationStatus')?.value||'').trim();
+ const show=status==='অগ্রীম রিপোর্ট'||status.includes('অগ্রীম');
+ ['additionalStartTimeWrap','additionalEndTimeWrap'].forEach(id=>{
+  const el=$(id);if(el)el.style.display=show?'block':'none';
+ });
+}
+function resetAdditionalForm(){
+ $('additionalId').value='';$('additionalFormHeading').textContent='All Information Entry / নতুন তথ্য সংযোজন';
+ ['additionalHead','additionalUpazila','additionalDate','informantSelect','informantDesignation','bpNumber','informantUnit','informationType','informationSubType','informationStatus','programPeriod','additionalStartTime','additionalEndTime','additionalPermission','additionalDetails'].forEach(id=>$(id).value='');
+ $('additionalDate').value=todayISO();$('additionalPermission').value='না';$('additionalFormMessage').innerHTML='';
+ fillInformants();fillInformationTypes();fillInformationSubTypes();fillInformationStatuses();toggleAdditionalAdvanceTimes();
+}
+function selectInformant(){
+ const id=$('informantSelect').value;
+ const p=(window.INFORMANTS||[]).find(x=>String(x.id)===String(id));
+ $('informantDesignation').value=p?p.designation||'':'';
+ $('bpNumber').value=p?p.bpNumber||'':'';
+ $('informantUnit').value=p?p.unit||'':'';
+}
+function saveAdditional(){
+ const p=(window.INFORMANTS||[]).find(x=>String(x.id)===String($('informantSelect').value));
+ const d={
+  id:$('additionalId').value,head:$('additionalHead').value.trim(),upazila:$('additionalUpazila').value,
+  entryDate:$('additionalDate').value,informant:p?p.name:'',bpNumber:p?p.bpNumber:'',
+  informantDesignation:p?p.designation:'',informantUnit:p?p.unit:'',
+  type:$('informationType').value,subType:$('informationSubType').value,informationStatus:$('informationStatus').value,
+  programPeriod:$('programPeriod').value.trim(),startTime:$('additionalStartTime').value,endTime:$('additionalEndTime').value,permission:$('additionalPermission').value,details:$('additionalDetails').value
+ };
+ if(!d.head||!d.upazila||!d.entryDate||!d.type||!d.informationStatus){
+  msg('additionalFormMessage','হেডলাইন, থানা, তারিখ, তথ্যের ধরণ ও তথ্যের অবস্থা আবশ্যক।',false);return;
+ }
+ google.script.run.withSuccessHandler(r=>{
+  msg('additionalFormMessage',r.message,true);$('additionalId').value=r.id;
+  $('additionalFormHeading').textContent='তথ্য সম্পাদনা';
+  loadDashboard();
+ }).withFailureHandler(e=>msg('additionalFormMessage',e.message,false)).saveAdditionalInformation(TOKEN,d);
+}
+function loadAdditionalSearch(){
+ const f={status:$('additionalSearchStatus').value||'ALL',type:$('additionalSearchType').value||'ALL',subType:$('additionalSearchSubType').value||'ALL',from:$('additionalFrom').value,to:$('additionalTo').value,upazila:$('additionalSearchUpazila').value};
+ $('additionalSearchTable').innerHTML='<p>তথ্য খোঁজা হচ্ছে...</p>';
+ google.script.run.withSuccessHandler(rows=>{
+  rows=Array.isArray(rows)?rows:[];
+  if(!rows.length){$('additionalSearchTable').innerHTML='<p>নির্বাচিত শর্তে কোনো তথ্য পাওয়া যায়নি।</p>';return;}
+  let x='<p><b>মোট পাওয়া গেছে: '+rows.length+'টি</b></p><table><tr><th>ক্রমিক</th><th>তারিখ</th><th>হেডলাইন</th><th>থানা</th><th>তথ্যের ধরণ</th><th>তথ্যের অবস্থা</th><th>তথ্য দাতা</th><th>সময়কাল</th><th>Action</th></tr>';
+  rows.forEach((r,i)=>{
+   const id=escapeHTML(r['Information ID']);
+   x+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(r['Entry Date'])+'</td><td>'+escapeHTML(r['Event Head'])+'</td><td>'+escapeHTML(r.Upazila)+'</td><td>'+escapeHTML(r['Information Type'])+'</td><td>'+escapeHTML(r['Information Status'])+'</td><td>'+escapeHTML(r['Informant Name'])+'</td><td>'+escapeHTML(r['Program Period'])+'</td><td><button class="btn small-btn" onclick="viewAdditional(\''+id+'\')">View</button> <button class="btn orange small-btn" onclick="editAdditional(\''+id+'\')">Edit</button> '+(USER.role==='Admin'?'<button class="btn red small-btn" onclick="removeAdditional(\''+id+'\')">Delete</button> ':'')+'<button class="btn green small-btn" onclick="reportAdditionalById(\''+id+'\')">Report</button></td></tr>';
+  });
+  $('additionalSearchTable').innerHTML=x+'</table>';
+ }).withFailureHandler(err=>{$('additionalSearchTable').innerHTML='<p class="message error">'+escapeHTML(err.message||err)+'</p>';}).searchAdditionalInformation(TOKEN,f);
+}
+function resetAdditionalSearch(){['additionalFrom','additionalTo'].forEach(id=>$(id).value='');$('additionalSearchStatus').value='ALL';$('additionalSearchType').value='ALL';fillAdditionalSearchSubTypes();$('additionalSearchSubType').value='ALL';$('additionalSearchUpazila').value='ALL';loadAdditionalSearch();}
+function viewAdditional(id){google.script.run.withSuccessHandler(r=>alert('হেডলাইন: '+r['Event Head']+'\\nথানা: '+r.Upazila+'\\nএন্ট্রির তারিখ: '+r['Entry Date']+'\\nতথ্যদাতা: '+r['Informant Name']+'\\nপদবী: '+r['Informant Designation']+'\\nবিপি: '+r['BP Number']+'\\nইউনিট: '+r['Informant Unit']+'\\nতথ্যের ধরণ: '+r['Information Type']+'\\nঅবস্থা: '+r['Information Status']+'\\nসময়কাল: '+r['Program Period']+'\\nশুরু হওয়ার সময়: '+(r['Start Time']||'')+'\\nশেষ হওয়ার সময়: '+(r['End Time']||'')+'\\nবিস্তারিত: '+r.Details)).withFailureHandler(serverError).getAdditionalInformation(TOKEN,id);}
+function editAdditional(id){google.script.run.withSuccessHandler(r=>{
+ showPage('additionalEntry');$('additionalId').value=r['Information ID'];$('additionalFormHeading').textContent='তথ্য সম্পাদনা';
+ $('additionalHead').value=r['Event Head'];$('additionalUpazila').value=r.Upazila;$('additionalDate').value=r['Entry Date'];
+ const p=(window.INFORMANTS||[]).find(x=>x.name===r['Informant Name']);$('informantSelect').value=p?p.id:'';selectInformant();
+ $('informantDesignation').value=r['Informant Designation']||$('informantDesignation').value;
+ $('bpNumber').value=r['BP Number']||$('bpNumber').value;$('informantUnit').value=r['Informant Unit']||$('informantUnit').value;
+ $('informationType').value=r['Information Type'];fillInformationSubTypes(r['Information Sub Type']||'');$('informationStatus').value=r['Information Status']||'অগ্রীম রিপোর্ট';
+ $('programPeriod').value=r['Program Period']||'';$('additionalStartTime').value=r['Start Time']||'';$('additionalEndTime').value=r['End Time']||'';$('additionalPermission').value=r.Permission||'না';$('additionalDetails').value=r.Details||'';toggleAdditionalAdvanceTimes();
+ }).withFailureHandler(serverError).getAdditionalInformation(TOKEN,id);}
+function removeAdditional(id){if(!confirm('এই তথ্যটি মুছে ফেলবেন?'))return;google.script.run.withSuccessHandler(()=>loadAdditionalSearch()).withFailureHandler(serverError).deleteAdditionalInformation(TOKEN,id);}
+function makeFormattedAdditionalReport(r){
+ const status=r['Information Status']||'অগ্রীম রিপোর্ট';
+ const date=displayReportDate(r['Entry Date']);
+ const subject=r['Event Head']||'';
+ const details=r.Details||'';
+ const time=r['Program Period']?('অনুষ্ঠান/কর্মসূচীর সময়কাল: '+r['Program Period']+'। '):'';
+ const intro=status==='অগ্রীম রিপোর্ট'?'জানা যায় যে, ':status==='ফ্লাশ রিপোর্ট'?'আপনার সদয় অবগতির জন্য জানানো যাচ্ছে যে, ':'আপনার সদয় অবগতির জন্য জানানো যাচ্ছে যে, ';
+ return '<div class="official-report" id="officialAdditionalReport">'+
+ '<p><b>আসসালামু আলাইকুম, স্যার</b></p><h2>'+escapeHTML(status)+'</h2>'+
+ '<p><b>'+escapeHTML(date)+'</b></p><p><b>বিষয়ঃ '+escapeHTML(subject)+' সংক্রান্তে।</b></p>'+
+ '<p style="text-align:justify;text-indent:45px;line-height:1.9">'+escapeHTML(intro+time+details)+'</p>'+
+ '<div style="margin-top:45px;text-align:right;line-height:1.7">'+
+ '<b>'+escapeHTML(r['Informant Name']||'')+'</b><br>'+escapeHTML(r['Informant Designation']||'')+
+ (r['BP Number']?'<br>বিপি-'+escapeHTML(r['BP Number']):'')+
+ (r['Informant Unit']?'<br>'+escapeHTML(r['Informant Unit']):'')+
+ '</div></div>';
+}
+function reportAdditionalById(id){
+ google.script.run.withSuccessHandler(r=>{
+  $('additionalReportContent').innerHTML=makeFormattedAdditionalReport(r)+
+   '<div class="actions no-print" style="margin-top:20px">' +
+'<button class="btn green" onclick="printAdditionalReport()">Print Report</button>' +
+'<button class="btn orange" onclick="shareAdditionalReport()">Share PDF</button>' +
+'</div>';
+ }).withFailureHandler(serverError).getAdditionalInformation(TOKEN,id);
+}
+function printAdditionalReport(){window.print();}
+
+
+
+
+
+async function shareAdditionalReport() {
+  const source = document.querySelector(
+    '#additionalReportContent #officialAdditionalReport'
+  );
+
+  if (!source || !source.textContent.trim()) {
+    alert('প্রথমে Report তৈরি করুন।');
+    return;
+  }
+
+  if (typeof html2pdf === 'undefined') {
+    alert('PDF লাইব্রেরি পাওয়া যায়নি। পৃষ্ঠা Refresh করে আবার চেষ্টা করুন।');
+    return;
+  }
+
+  try {
+    // রিপোর্টের আসল দৃশ্যমান অংশ থেকেই PDF তৈরি করা হবে।
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    await new Promise(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(resolve)
+      )
+    );
+
+    const rect = source.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      throw new Error('রিপোর্টটি বর্তমানে দৃশ্যমান নয়। Report বাটনে আবার ক্লিক করুন।');
+    }
+
+    const worker = html2pdf().set({
+      margin: [12, 12, 12, 12],
+      filename: 'Information_Report.pdf',
+      image: { type: 'jpeg', quality: 1 },
+      html2canvas: {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        allowTaint: false,
+        logging: false,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: Math.max(document.documentElement.clientWidth, source.scrollWidth),
+        onclone: function(clonedDocument) {
+          const clonedReport = clonedDocument.querySelector(
+            '#additionalReportContent #officialAdditionalReport'
+          );
+          if (clonedReport) {
+            clonedReport.style.display = 'block';
+            clonedReport.style.visibility = 'visible';
+            clonedReport.style.opacity = '1';
+            clonedReport.style.color = '#111111';
+            clonedReport.style.background = '#ffffff';
+            clonedReport.style.width = '100%';
+            clonedReport.style.maxWidth = 'none';
+            clonedReport.style.fontFamily = 'Arial, "Noto Sans Bengali", sans-serif';
+          }
+        }
+      },
+      jsPDF: {
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait',
+        compress: true
+      },
+      pagebreak: { mode: ['css', 'legacy'] }
+    }).from(source).toPdf();
+
+    const pdf = await worker.get('pdf');
+    const blob = pdf.output('blob');
+
+    if (!blob || blob.size < 1000) {
+      throw new Error('PDF তৈরি হয়েছে, কিন্তু ফাইলের মধ্যে পর্যাপ্ত তথ্য নেই।');
+    }
+
+    // Android WebView হলে Native Android Share Sheet ব্যবহার হবে।
+    // এতে WebView-এর navigator.share সমর্থন থাকা প্রয়োজন নেই।
+    if (window.AndroidPdfShare && typeof window.AndroidPdfShare.sharePdf === 'function') {
+      const buffer = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      const base64 = btoa(binary);
+      window.AndroidPdfShare.sharePdf(base64, 'Information_Report.pdf');
+      return;
+    }
+
+    // সাধারণ Chrome/Browser-এর জন্য Web Share API fallback।
+    if (!navigator.share || !navigator.canShare) {
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'Information_Report.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+      alert('এই Browser-এ সরাসরি PDF Share সমর্থিত নয়। PDF ডাউনলোড হয়েছে; Downloads থেকে Share করুন।');
+      return;
+    }
+
+    const file = new File(
+      [blob],
+      'Information_Report.pdf',
+      { type: 'application/pdf' }
+    );
+
+    if (!navigator.canShare({ files: [file] })) {
+      throw new Error('এই Browser বা ডিভাইসে PDF ফাইল Share সমর্থিত নয়।');
+    }
+
+    await navigator.share({
+      files: [file],
+      title: 'Information Report',
+      text: 'প্রতিবেদন'
+    });
+
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      console.error('PDF Share Error:', error);
+      alert('PDF Share করতে সমস্যা হয়েছে: ' + (error.message || error));
+    }
+  }
+}
+
+
+function downloadPrintedReport() {
+  const element = document.getElementById('reportArea');
+  downloadElementAsPdf(element, 'Event_Report.pdf', 'portrait');
+}
+function downloadHtmlReport(name,content){
+ const css='body{font-family:Arial,"Noto Sans Bengali",sans-serif;margin:30px;color:#111}h2{text-align:center}p{line-height:1.8}.report-section{margin-top:22px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #555;padding:7px;text-align:left;vertical-align:top}th{background:#eee}.no-print,.actions{display:none!important}';
+ const doc='<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Report</title><style>'+css+'</style></head><body>'+content+'</body></html>';
+ downloadTextFile(name,doc,'text/html;charset=utf-8');
+}
+function downloadTextFile(name,content,mime){const blob=new Blob(['\\ufeff'+content],{type:mime||'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+function downloadDailyEvents(which){
+ const rows=which==='today'?TODAY_EVENTS:TOMORROW_EVENTS;
+ const extra=which==='today'?TODAY_ADDITIONAL:TOMORROW_ADDITIONAL;
+ if(!rows.length&&!extra.length){alert('ডাউনলোড করার মতো তথ্য নেই।');return;}
+ const cols=['Event Date','Event Head','Information Subject','Start Time','End Time','Upazila','Location','Organizer','Party Name','VIP Name','Movement Details','Transport','Comments','Description','Information Status','Informant Name'];
+ const all=rows.concat(extra);
+ const csv=[cols.join(',')].concat(all.map(r=>cols.map(k=>'"'+String(r[k]||'').replace(/"/g,'""')+'"').join(','))).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=which==='today'?'Todays_Events.csv':'Tomorrows_Events.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+function resetInformantMaster(){
+ ['informantId','masterInformantName','masterInformantDesignation','masterInformantBP','masterInformantUnit'].forEach(id=>$(id).value='');
+ $('informantMessage').innerHTML='';
+}
+function loadInformants(){
+ google.script.run.withSuccessHandler(rows=>{
+  window.INFORMANTS=rows||[];fillInformants();
+  let h='<table><tr><th>ক্রমিক</th><th>নাম</th><th>পদবী</th><th>বিপি নম্বর</th><th>কর্মরত ইউনিট</th><th>Action</th></tr>';
+  rows.forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(r.name)+'</td><td>'+escapeHTML(r.designation)+'</td><td>'+escapeHTML(r.bpNumber)+'</td><td>'+escapeHTML(r.unit)+'</td><td><button class="btn small-btn" onclick="viewInformantMaster(\''+escapeHTML(r.id)+'\')">View</button> <button class="btn orange small-btn" onclick="editInformantMaster(\''+escapeHTML(r.id)+'\')">Edit</button> '+(USER.role==='Admin'?'<button class="btn red small-btn" onclick="removeInformantMaster(\''+escapeHTML(r.id)+'\')">Delete</button>':'')+'</td></tr>';});
+  $('informantsTable').innerHTML=rows.length?h+'</table>':'<p>কোনো তথ্যদাতা যুক্ত করা হয়নি।</p>';
+ }).withFailureHandler(serverError).getInformants(TOKEN);
+}
+function saveInformantMaster(){
+ const d={id:$('informantId').value,name:$('masterInformantName').value,designation:$('masterInformantDesignation').value,bpNumber:$('masterInformantBP').value,unit:$('masterInformantUnit').value};
+ google.script.run.withSuccessHandler(r=>{msg('informantMessage',r.message,true);resetInformantMaster();loadInformants();}).withFailureHandler(e=>msg('informantMessage',e.message,false)).saveInformant(TOKEN,d);
+}
+function viewInformantMaster(id){const p=(window.INFORMANTS||[]).find(x=>String(x.id)===String(id));if(p)alert('তথ্যদাতার নাম: '+p.name+'\\nপদবী: '+p.designation+'\\nবিপি নম্বর: '+p.bpNumber+'\\nকর্মরত ইউনিট: '+p.unit);}
+function editInformantMaster(id){
+ const p=(window.INFORMANTS||[]).find(x=>String(x.id)===String(id));if(!p)return;
+ $('informantId').value=p.id;$('masterInformantName').value=p.name;$('masterInformantDesignation').value=p.designation;$('masterInformantBP').value=p.bpNumber;$('masterInformantUnit').value=p.unit;
+}
+function removeInformantMaster(id){if(!confirm('তথ্যদাতার তথ্য মুছে ফেলবেন?'))return;google.script.run.withSuccessHandler(r=>{alert(r.message);loadInformants();}).withFailureHandler(serverError).deleteInformant(TOKEN,id);}
+function addSubTypeInput(value=''){
+ const wrap=$('subTypeInputs'); if(!wrap)return;
+ const row=document.createElement('div'); row.className='grid'; row.style.marginBottom='7px';
+ const input=document.createElement('input'); input.className='sub-type-input'; input.placeholder='উপ-ধরণ লিখুন'; input.value=value||'';
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSubTypeInput();const all=wrap.querySelectorAll('.sub-type-input');all[all.length-1].focus();}});
+ const del=document.createElement('button');del.type='button';del.className='btn red small-btn';del.textContent='মুছুন';del.onclick=()=>row.remove();
+ row.appendChild(input);row.appendChild(del);wrap.appendChild(row);
+}
+function fillInformationSubTypes(selected=''){
+ const parent=$('informationType')?.value, sub=$('informationSubType'); if(!sub)return;
+ const item=(INFO_TYPE_DETAILS||[]).find(x=>x.type===parent); const vals=item?.subTypes||[];
+ sub.innerHTML='<option value="">উপ-ধরণ নির্বাচন করুন</option>';
+ vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sub.appendChild(o);});
+ sub.value=vals.includes(selected)?selected:'';
+}
+function resetInformationTypeMaster(){$('typeId').value='';$('masterInformationType').value='';$('subTypeInputs').innerHTML='';$('typeMessage').innerHTML='';}
+function loadInformationTypes(){
+ google.script.run.withSuccessHandler(rows=>{
+  INFO_TYPE_DETAILS=rows||[]; INFO_TYPES=INFO_TYPE_DETAILS.map(x=>x.type);fillInformationTypes();
+  let h='<table><tr><th>ক্রমিক</th><th>তথ্যের ধরণ</th><th>উপ-ধরণ</th><th>Action</th></tr>';
+  rows.forEach((r,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+escapeHTML(r.type)+'</td><td>'+escapeHTML((r.subTypes||[]).join(', '))+'</td><td><button class="btn orange small-btn" onclick="editInformationTypeMaster(\''+escapeHTML(r.id)+'\')">Edit</button> '+(USER.role==='Admin'?'<button class="btn red small-btn" onclick="removeInformationTypeMaster(\''+escapeHTML(r.id)+'\')">Delete</button>':'')+'</td></tr>';});
+  $('informationTypesTable').innerHTML=rows.length?h+'</table>':'<p>কোনো তথ্যের ধরণ নেই।</p>';
+ }).withFailureHandler(serverError).getInformationTypesList(TOKEN);
+}
+function saveInformationTypeMaster(){
+ google.script.run.withSuccessHandler(r=>{msg('typeMessage',r.message,true);resetInformationTypeMaster();loadInformationTypes();}).withFailureHandler(e=>msg('typeMessage',e.message,false)).saveInformationType(TOKEN,{id:$('typeId').value,type:$('masterInformationType').value,subTypes:Array.from(document.querySelectorAll('.sub-type-input')).map(x=>x.value.trim()).filter(Boolean)});
+}
+function editInformationTypeMaster(id){
+ google.script.run.withSuccessHandler(rows=>{const r=(rows||[]).find(x=>String(x.id)===String(id));if(r){$('typeId').value=r.id;$('masterInformationType').value=r.type;$('subTypeInputs').innerHTML='';(r.subTypes||[]).forEach(v=>addSubTypeInput(v));if(!(r.subTypes||[]).length)addSubTypeInput();}}).withFailureHandler(serverError).getInformationTypesList(TOKEN);
+}
+function removeInformationTypeMaster(id){if(!confirm('তথ্যের ধরণ মুছে ফেলবেন?'))return;google.script.run.withSuccessHandler(r=>{alert(r.message);loadInformationTypes();}).withFailureHandler(serverError).deleteInformationType(TOKEN,id);}
+
+function changePassword(){
+ const old=$('oldPassword').value;
+ const n=$('newPassword').value;
+ const c=$('confirmPassword').value;
+
+ if(n!==c){
+  msg('passwordMessage','নতুন পাসওয়ার্ড মিলছে না।',false);
+  return;
+ }
+
+ google.script.run
+ .withSuccessHandler(res=>{
+  msg('passwordMessage',res.message,true);
+  $('oldPassword').value='';
+  $('newPassword').value='';
+  $('confirmPassword').value='';
+ })
+ .withFailureHandler(err=>
+  msg('passwordMessage',err.message,false))
+ .changePassword(TOKEN,old,n);
+}
+
+function logout(){
+ if(!confirm('আপনি কি Logout করতে চান?'))return;
+
+ google.script.run
+ .withSuccessHandler(()=>{
+  TOKEN='';
+  USER={};
+  $('appPage').classList.add('hidden');
+  $('loginPage').classList.remove('hidden');
+  $('password').value='';
+ })
+ .withFailureHandler(serverError)
+ .logout(TOKEN);
+}
+
+function downloadElementAsPdf(element, fileName, orientation) {
+  if (!element) {
+    alert('ডাউনলোড করার মতো প্রতিবেদন পাওয়া যায়নি।');
+    return;
+  }
+
+  if (typeof html2pdf === 'undefined') {
+    alert('PDF লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+    return;
+  }
+
+  const opt = {
+    margin: 8,
+    filename: fileName,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff'
+    },
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: orientation || 'portrait'
+    },
+    pagebreak: {
+      mode: ['css', 'legacy']
+    }
+  };
+
+  html2pdf().set(opt).from(element).save();
+}
+
+function downloadDailyEvents(which) {
+  const id = which === 'today'
+    ? 'todayReportArea'
+    : 'tomorrowReportArea';
+
+  const element = document.getElementById(id);
+
+  downloadElementAsPdf(
+    element,
+    which === 'today'
+      ? 'Todays_Events.pdf'
+      : 'Tomorrows_Events.pdf',
+    'landscape'
+  );
+}
+
+
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
